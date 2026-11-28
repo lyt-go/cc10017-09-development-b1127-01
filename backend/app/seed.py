@@ -132,14 +132,14 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
             "记录人": "张工", "备注说明": "持力层"
         },
         {
-            "id": 5, "status": "已划分", "pending": True, "abnormal": False,
+            "id": 5, "status": "已复核", "pending": False, "abnormal": False,
             "所属钻孔": BORE_A2, "层序编号": f"{BORE_A2}-①",
             "层底深度(m)": "2.5", "岩土名称": "填土",
             "颜色描述": "杂色", "包含物": "含建筑垃圾",
             "记录人": "张工", "备注说明": ""
         },
         {
-            "id": 6, "status": "已划分", "pending": True, "abnormal": False,
+            "id": 6, "status": "已复核", "pending": False, "abnormal": False,
             "所属钻孔": BORE_A2, "层序编号": f"{BORE_A2}-②",
             "层底深度(m)": "10.0", "岩土名称": "淤泥质粘土",
             "颜色描述": "深灰色", "包含物": "含贝壳碎屑",
@@ -491,6 +491,9 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
             "备注说明": f"基于{BORE_B1}承载力分析结果"
         },
     ],
+    # 地层签收单：无种子数据，编写人在报告校核前按钻孔组发起批量签收，
+    # 初始数据由 stratum_receipt 服务在签收动作中生成。
+    "stratum_receipt": [],
     "quality_check": [
         {
             "id": 1, "status": "审查中", "pending": True, "abnormal": False,

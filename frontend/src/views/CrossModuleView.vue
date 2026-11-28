@@ -156,6 +156,24 @@
         </table>
       </details>
 
+      <!-- Stratum receipts -->
+      <details class="detail-section" v-if="chain.stratum_receipts && chain.stratum_receipts.length">
+        <summary>地层签收单（{{ chain.stratum_receipts.length }}份，报告地层章节校核依据）</summary>
+        <table class="mini-table">
+          <thead><tr><th>签收单编号</th><th>钻孔组</th><th>轮次</th><th>已签收钻孔</th><th>待补钻孔</th><th>状态</th></tr></thead>
+          <tbody>
+            <tr v-for="qs in chain.stratum_receipts" :key="qs.id">
+              <td>{{ qs['签收单编号'] }}</td>
+              <td>{{ qs['钻孔组'] }}</td>
+              <td>第{{ qs['签收轮次'] }}轮</td>
+              <td>{{ qs['已签收钻孔'] }}</td>
+              <td>{{ qs['待补钻孔'] }}</td>
+              <td>{{ qs.status }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </details>
+
       <!-- Reports -->
       <details class="detail-section" v-if="chain.reports.length">
         <summary>勘察报告（{{ chain.reports.length }}份）</summary>

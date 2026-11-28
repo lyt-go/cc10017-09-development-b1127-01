@@ -1,8 +1,9 @@
 """跨模块数据流：聚合多个模块的关联数据，展示完整勘察业务流程。
 
 数据流链路：
-  project_register → borehole_record → stratum_layer → soil_sample
-  → lab_test → bearing_capacity → survey_report → quality_check → data_archive
+  project_register → borehole_record → stratum_layer → stratum_receipt
+  → soil_sample → lab_test → bearing_capacity → survey_report
+  → quality_check → data_archive
 """
 from __future__ import annotations
 
@@ -28,6 +29,7 @@ def cross_module_chain(project_id: str = "") -> dict[str, Any]:
     seismic = store.rows("seismic_survey")
     param_stats = store.rows("parameter_stat")
     reports = store.rows("survey_report")
+    receipts = store.rows("stratum_receipt")
     quality = store.rows("quality_check")
     equipment = store.rows("equipment_calib")
     archives = store.rows("data_archive")
@@ -78,6 +80,9 @@ def cross_module_chain(project_id: str = "") -> dict[str, Any]:
         chain["reports"] = [r for r in reports
                             if proj_id in str(r.get("报告编号", ""))
                             or r.get("所属项目") == proj_id]
+        chain["stratum_receipts"] = [
+            receipt for receipt in receipts if receipt.get("所属项目") == proj_id
+        ]
         chain["quality_checks"] = [
             qc for qc in quality
             if proj_id in str(qc.get("审查对象", ""))
@@ -92,8 +97,8 @@ def cross_module_chain(project_id: str = "") -> dict[str, Any]:
     return {
         "chains": chains,
         "total_projects": len(chains),
-        "modules_linked": 18,
-        "dataflow_description": "project_register → borehole_record → stratum_layer → soil_sample → lab_test → bearing_capacity → survey_report → quality_check → data_archive",
+        "modules_linked": 19,
+        "dataflow_description": "project_register → borehole_record → stratum_layer → stratum_receipt → soil_sample → lab_test → bearing_capacity → survey_report → quality_check → data_archive",
     }
 
 
@@ -110,6 +115,7 @@ def cross_module_summary() -> dict[str, Any]:
 
     module_keys = [
         "project_register", "borehole_record", "stratum_layer",
+        "stratum_receipt",
         "soil_sample", "lab_test", "in_situ_test", "rock_sample",
         "groundwater_obs", "drilling_log", "survey_point",
         "profile_section", "bearing_capacity", "seismic_survey",

@@ -1,8 +1,9 @@
-"""业务数据流断言测试：验证18个模块的跨模块数据完整性和关联性。
+"""业务数据流断言测试：验证各模块（含地层签收单共19个）的跨模块数据完整性和关联性。
 
 测试数据流链路：
-  project_register → borehole_record → stratum_layer → soil_sample
-  → lab_test → bearing_capacity → survey_report → quality_check → data_archive
+  project_register → borehole_record → stratum_layer → stratum_receipt
+  → soil_sample → lab_test → bearing_capacity → survey_report
+  → quality_check → data_archive
 
 横向关联：
   groundwater_obs / in_situ_test / rock_sample / drilling_log → borehole_record
@@ -26,9 +27,10 @@ class TestCrossModuleDataflow:
     """跨模块数据流完整性测试"""
 
     def test_all_18_modules_present(self):
-        """验证18个模块全部在store中存在"""
+        """验证全部业务模块都在store中存在（含地层签收单共19个）"""
         expected_modules = {
             "project_register", "borehole_record", "stratum_layer",
+            "stratum_receipt",
             "soil_sample", "lab_test", "in_situ_test", "rock_sample",
             "groundwater_obs", "drilling_log", "survey_point",
             "profile_section", "bearing_capacity", "seismic_survey",
@@ -45,23 +47,23 @@ class TestCrossModuleDataflow:
         assert response.status_code == 200
         data = response.json()
         assert data["ok"] is True
-        assert data["modules"] == 18
+        assert data["modules"] == 19
 
     def test_overview_has_all_modules(self):
-        """验证运营概览包含全部18个模块"""
+        """验证运营概览包含全部业务模块"""
         response = client.get("/api/overview")
         assert response.status_code == 200
         data = response.json()
         module_names = [m["name"] for m in data["modules"]]
-        assert len(module_names) == 18
-        assert "project_register" in module_names
+        assert len(module_names) == 19
+        assert "stratum_receipt" in module_names
 
     def test_cross_module_chain_endpoint(self):
         """验证跨模块数据流端点返回完整链路"""
         response = client.get("/api/cross-module/chain")
         assert response.status_code == 200
         data = response.json()
-        assert data["modules_linked"] == 18
+        assert data["modules_linked"] == 19
         assert data["total_projects"] == 3
 
     def test_cross_module_summary(self):
@@ -70,7 +72,7 @@ class TestCrossModuleDataflow:
         assert response.status_code == 200
         data = response.json()
         assert "modules" in data
-        assert len(data["modules"]) == 18
+        assert len(data["modules"]) == 19
         assert "completeness" in data
         assert data["completeness"]["total_records"] > 0
 

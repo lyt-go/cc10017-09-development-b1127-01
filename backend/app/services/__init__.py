@@ -17,6 +17,7 @@ from app.services.bearing_capacity import BearingCapacityService
 from app.services.seismic_survey import SeismicSurveyService
 from app.services.parameter_stat import ParameterStatService
 from app.services.survey_report import SurveyReportService
+from app.services.stratum_receipt import StratumReceiptService
 from app.services.quality_check import QualityCheckService
 from app.services.equipment_calib import EquipmentCalibService
 from app.services.data_archive import DataArchiveService
@@ -37,6 +38,7 @@ SERVICES: dict[str, BaseModuleService] = {
     "seismic_survey": SeismicSurveyService(),
     "parameter_stat": ParameterStatService(),
     "survey_report": SurveyReportService(),
+    "stratum_receipt": StratumReceiptService(),
     "quality_check": QualityCheckService(),
     "equipment_calib": EquipmentCalibService(),
     "data_archive": DataArchiveService(),
